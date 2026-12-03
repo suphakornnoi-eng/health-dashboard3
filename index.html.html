@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Health Dashboard | 7 Days</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e7edf4;--blue:#4778e8;--teal:#18a999;--purple:#8b6ce0;--orange:#e89b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Thai",Tahoma,Arial,sans-serif}
+.wrap{max-width:1120px;margin:36px auto;padding:0 22px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:14px}
+.tag{background:#eaf0ff;color:#3d65c7;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700;white-space:nowrap}
+.notice{background:#fff8e9;border:1px solid #f4dfb6;color:#77551e;padding:12px 15px;border-radius:12px;font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 18px rgba(25,45,75,.035)}
+.kpi-label{font-size:13px;color:var(--muted);margin-bottom:12px}.kpi{font-size:30px;font-weight:750;letter-spacing:-1px}.unit{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}.hint{font-size:12px;color:var(--muted);margin-top:7px}
+.section-title{font-size:17px;font-weight:750;margin:0 0 14px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{padding:20px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 0 8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+svg{width:100%;height:auto;display:block;overflow:visible}.axis{font-size:11px;fill:#8a96a8}.gridline{stroke:#edf1f6;stroke-width:1}.line1{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.line2{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.point1{fill:#fff;stroke:var(--blue);stroke-width:2.5}.point2{fill:#fff;stroke:var(--teal);stroke-width:2.5}
+.table-card{padding:20px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;background:#f8fafc}th,td{padding:13px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.activity{font-weight:650}.rest{color:#98a2b3}.badge{display:inline-block;border-radius:20px;padding:5px 9px;background:#e9f7f4;color:#168779;font-size:11px;font-weight:700}.badge.rest{background:#f1f3f6;color:#778294}
+.footer{color:var(--muted);font-size:11px;margin-top:15px;line-height:1.6}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}header{display:block}.tag{display:inline-block;margin-top:12px}}
+@media(max-width:420px){.wrap{padding:0 14px 28px;margin-top:24px}h1{font-size:23px}.kpi{font-size:26px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>สุขภาพของฉัน</h1><div class="sub">Personal Health Dashboard · สรุปข้อมูล 7–13 กันยายน</div></div>
+  <div class="tag">ติดตามสุขภาพ 7 วัน</div>
+</header>
+<div class="notice"><strong>หมายเหตุ:</strong> ข้อมูลวันที่ 9–13 ก.ย. เป็นข้อมูลตัวอย่างที่เติมให้ตามคำขอ สามารถแก้ไขตัวเลขในโค้ดส่วน <code>healthData</code> ได้</div>
+
+<section class="grid">
+  <div class="card"><div class="kpi-label">วันที่ออกกำลังกาย</div><div class="kpi">5<span class="unit">/ 7 วัน</span></div><div class="hint">เป้าหมาย 5 วัน/สัปดาห์ · ถึงเป้าหมาย</div></div>
+  <div class="card"><div class="kpi-label">เวลาออกกำลังกายรวม</div><div class="kpi">200<span class="unit">นาที</span></div><div class="hint">รวมประมาณ 3 ชั่วโมง 20 นาที</div></div>
+  <div class="card"><div class="kpi-label">ชั่วโมงนอนเฉลี่ย</div><div class="kpi">7.3<span class="unit">ชม./คืน</span></div><div class="hint">เป้าหมายผู้ใหญ่ 7–9 ชั่วโมง</div></div>
+  <div class="card"><div class="kpi-label">ปริมาณน้ำเฉลี่ย</div><div class="kpi">1.9<span class="unit">ลิตร/วัน</span></div><div class="hint">ปรับตามอากาศและกิจกรรมในแต่ละวัน</div></div>
+</section>
+
+<section class="charts">
+  <div class="card chart-card">
+    <h2 class="section-title">แนวโน้มชั่วโมงนอน</h2>
+    <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>ชั่วโมงนอน</span><span>เป้าหมาย 7–9 ชม.</span></div>
+    <svg viewBox="0 0 500 220" role="img" aria-label="กราฟชั่วโมงนอน 7 วัน">
+      <line class="gridline" x1="48" y1="38" x2="480" y2="38"/><line class="gridline" x1="48" y1="78" x2="480" y2="78"/><line class="gridline" x1="48" y1="118" x2="480" y2="118"/><line class="gridline" x1="48" y1="158" x2="480" y2="158"/>
+      <text class="axis" x="10" y="42">9</text><text class="axis" x="10" y="82">8</text><text class="axis" x="10" y="122">7</text><text class="axis" x="10" y="162">6</text>
+      <polyline class="line1" points="55,110 125,138 195,86 265,118 335,126 405,78 475,98"/>
+      <g><circle class="point1" cx="55" cy="110" r="4"/><circle class="point1" cx="125" cy="138" r="4"/><circle class="point1" cx="195" cy="86" r="4"/><circle class="point1" cx="265" cy="118" r="4"/><circle class="point1" cx="335" cy="126" r="4"/><circle class="point1" cx="405" cy="78" r="4"/><circle class="point1" cx="475" cy="98" r="4"/></g>
+      <g class="axis" text-anchor="middle"><text x="55" y="190">7 ก.ย.</text><text x="125" y="190">8 ก.ย.</text><text x="195" y="190">9 ก.ย.</text><text x="265" y="190">10 ก.ย.</text><text x="335" y="190">11 ก.ย.</text><text x="405" y="190">12 ก.ย.</text><text x="475" y="190">13 ก.ย.</text></g>
+    </svg>
+  </div>
+  <div class="card chart-card">
+    <h2 class="section-title">แนวโน้มปริมาณน้ำดื่ม</h2>
+    <div class="legend"><span><i class="dot" style="background:var(--teal)"></i>น้ำดื่ม (ลิตร)</span></div>
+    <svg viewBox="0 0 500 220" role="img" aria-label="กราฟปริมาณน้ำดื่ม 7 วัน">
+      <line class="gridline" x1="48" y1="38" x2="480" y2="38"/><line class="gridline" x1="48" y1="78" x2="480" y2="78"/><line class="gridline" x1="48" y1="118" x2="480" y2="118"/><line class="gridline" x1="48" y1="158" x2="480" y2="158"/>
+      <text class="axis" x="10" y="42">2.4</text><text class="axis" x="10" y="82">2.1</text><text class="axis" x="10" y="122">1.8</text><text class="axis" x="10" y="162">1.5</text>
+      <polyline class="line2" points="55,118 125,158 195,78 265,92 335,132 405,65 475,92"/>
+      <g><circle class="point2" cx="55" cy="118" r="4"/><circle class="point2" cx="125" cy="158" r="4"/><circle class="point2" cx="195" cy="78" r="4"/><circle class="point2" cx="265" cy="92" r="4"/><circle class="point2" cx="335" cy="132" r="4"/><circle class="point2" cx="405" cy="65" r="4"/><circle class="point2" cx="475" cy="92" r="4"/></g>
+      <g class="axis" text-anchor="middle"><text x="55" y="190">7 ก.ย.</text><text x="125" y="190">8 ก.ย.</text><text x="195" y="190">9 ก.ย.</text><text x="265" y="190">10 ก.ย.</text><text x="335" y="190">11 ก.ย.</text><text x="405" y="190">12 ก.ย.</text><text x="475" y="190">13 ก.ย.</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="card table-card">
+  <h2 class="section-title">กิจกรรมและข้อมูลรายวัน</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>วันที่</th><th>กิจกรรม</th><th>เวลา</th><th>การนอน</th><th>น้ำดื่ม</th><th>สถานะ</th></tr></thead>
+    <tbody>
+      <tr><td>7 ก.ย. (จ.)</td><td class="activity">วิ่ง</td><td>30 นาที</td><td>7.2 ชม.</td><td>1.8 ลิตร</td><td><span class="badge">ออกกำลังกาย</span></td></tr>
+      <tr><td>8 ก.ย. (อ.)</td><td class="activity">ปั่นจักรยาน</td><td>45 นาที</td><td>6.5 ชม.</td><td>1.5 ลิตร</td><td><span class="badge">ออกกำลังกาย</span></td></tr>
+      <tr><td>9 ก.ย. (พ.)</td><td class="activity">เดินเร็ว</td><td>35 นาที</td><td>7.8 ชม.</td><td>2.1 ลิตร</td><td><span class="badge">ออกกำลังกาย</span></td></tr>
+      <tr><td>10 ก.ย. (พฤ.)</td><td class="activity">พัก</td><td>0 นาที</td><td>7.0 ชม.</td><td>2.0 ลิตร</td><td><span class="badge rest">วันพัก</span></td></tr>
+      <tr><td>11 ก.ย. (ศ.)</td><td class="activity">เวทเทรนนิ่ง</td><td>40 นาที</td><td>6.8 ชม.</td><td>1.7 ลิตร</td><td><span class="badge">ออกกำลังกาย</span></td></tr>
+      <tr><td>12 ก.ย. (ส.)</td><td class="activity">พัก</td><td>0 นาที</td><td>8.0 ชม.</td><td>2.2 ลิตร</td><td><span class="badge rest">วันพัก</span></td></tr>
+      <tr><td>13 ก.ย. (อา.)</td><td class="activity">วิ่ง</td><td>50 นาที</td><td>7.5 ชม.</td><td>2.0 ลิตร</td><td><span class="badge">ออกกำลังกาย</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="footer">น้ำหนักตัวอ้างอิง: 85 กก. · เป้าหมายออกกำลังกาย: 5 วัน/สัปดาห์<br>เกณฑ์การนอนอ้างอิงสำหรับผู้ใหญ่โดยทั่วไปคือ 7–9 ชั่วโมงต่อคืน ปริมาณน้ำที่เหมาะสมแตกต่างกันตามบุคคล อาหาร อากาศ และการเสียเหงื่อ</div>
+</section>
+</div>
+</body>
+</html>
